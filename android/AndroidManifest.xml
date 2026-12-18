@@ -5,7 +5,7 @@
     <application
         android:label="museng"
         android:icon="@drawable/icon"
-        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         android:allowBackup="false">
         <activity

@@ -224,6 +224,30 @@ func TestMessagesReactionsSearchReads(t *testing.T) {
 	}
 }
 
+func TestMethodOverride(t *testing.T) {
+	env := setupEnv(t)
+	status, sent := call(t, "POST", env.server.URL+"/api/rooms/1/messages", env.admin, map[string]any{"body": "awal"})
+	if status != 201 {
+		t.Fatalf("kirim %d %v", status, sent)
+	}
+	msgID := num(asMap(sent["message"])["id"])
+	raw, _ := json.Marshal(map[string]any{"body": "ubah"})
+	req, _ := http.NewRequest("POST", fmt.Sprintf("%s/api/messages/%d", env.server.URL, msgID), bytes.NewReader(raw))
+	req.Header.Set("Authorization", "Bearer "+env.admin)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("X-HTTP-Method-Override", "PATCH")
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	var edited map[string]any
+	json.NewDecoder(res.Body).Decode(&edited)
+	if res.StatusCode != 200 || asStr(asMap(edited["message"])["body"]) != "ubah" {
+		t.Fatalf("override PATCH %d %v", res.StatusCode, edited)
+	}
+}
+
 func TestFiles(t *testing.T) {
 	env := setupEnv(t)
 	base := env.server.URL

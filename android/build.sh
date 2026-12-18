@@ -39,7 +39,7 @@ mkdir -p "$OUT/classes" "$OUT/gen" "$OUT/dex"
   --min-sdk-version 21 --target-sdk-version 34 --version-code 1 --version-name 1.0.0 \
   --java "$OUT/gen" "$OUT/res.zip"
 "$KOTLINC" -jvm-target 1.8 -no-reflect -classpath "$PLATFORM_JAR" -d "$OUT/classes" \
-  "$ROOT/src/app/museng/chat/MainActivity.kt"
+  "$ROOT/src/app/museng/chat/Api.kt" "$ROOT/src/app/museng/chat/MainActivity.kt"
 "$JAR" --create --file "$OUT/app.jar" -C "$OUT/classes" .
 if ! "$D8" --lib "$PLATFORM_JAR" --min-api 21 --output "$OUT/dex" "$OUT/app.jar" "$KOTLIN_STDLIB" >"$OUT/d8.log" 2>&1; then
   tail -40 "$OUT/d8.log" >&2

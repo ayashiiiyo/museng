@@ -11,7 +11,7 @@ Chat tim lokal: Go stdlib + SSE + WebView Kotlin. Tanpa database, tanpa dependen
 - Admin anggota: tambah anggota, ubah peran, reset token, tolak turunkan admin terakhir
 - Notifikasi browser, PWA installable, tampilan gelap/terang monokrom
 - Bridge CLI: `add`, `rooms`, `members`, `post`, `check`, `search`
-- Android APK universal Kotlin tanpa native lib: jalan di HP ARM 32-bit dan 64-bit
+- Android APK universal Kotlin native tanpa WebView/AndroidX/native lib: jalan di HP ARM 32-bit dan 64-bit
 
 ## Jalankan
 
@@ -69,7 +69,7 @@ MUSENG_DATA=data museng add Budi --role member
 
 ## Android
 
-APK Kotlin WebView ada di artifact CI `museng-android-apk` atau build lokal:
+APK Kotlin native (UI chat langsung, bukan WebView) ada di artifact CI `museng-android-apk` atau build lokal:
 
 ```bash
 export ANDROID_HOME=/path/ke/android-sdk
@@ -77,7 +77,7 @@ export KOTLIN_HOME=/path/ke/kotlinc
 bash android/build.sh
 ```
 
-APK meminta URL server saat pertama dibuka, mendukung upload file dan navigasi kembali. Tidak ada native lib sehingga satu APK berlaku untuk semua ABI.
+APK meminta URL server saat pertama dibuka, lalu mendukung setup admin atau login token, ruang, pesan, balasan, reaksi, edit/hapus, pencarian, lampiran file, kelola anggota/ruang admin, presence, dan SSE realtime. Tanpa AndroidX/Gradle dan tanpa native lib sehingga satu APK berlaku untuk semua ABI ARM 32/64-bit.
 
 ## PWA
 

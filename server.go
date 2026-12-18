@@ -376,6 +376,12 @@ func validName(value string, label string, max int) (string, error) {
 }
 
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodPost {
+		override := r.Header.Get("X-HTTP-Method-Override")
+		if override == http.MethodPatch || override == http.MethodDelete {
+			r.Method = override
+		}
+	}
 	defer func() {
 		if rec := recover(); rec != nil {
 			writeError(w, 500, "Kesalahan server")
